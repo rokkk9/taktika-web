@@ -23,6 +23,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   const base = scopePath();
+  // predstavitvena stran ni del aplikacije – brez shrambe
+  if (url.pathname.startsWith(base + 'predstavitev')) return;
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
       const cache = await caches.open(CACHE);

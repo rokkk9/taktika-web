@@ -20,6 +20,15 @@
         overflow: hidden;
       }
       /* These styles make the root element full-height */
+      /* emblem shown before the JavaScript has loaded; the opening animation (src/Splash.js) starts from it */
+      #boot {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        width: 200px;
+        height: 200px;
+        margin: -100px 0 0 -100px;
+      }
       #root {
         display: flex;
         height: 100%;
@@ -30,7 +39,18 @@
 
   <body>
     <noscript> You need to enable JavaScript to run this app. </noscript>
+    <div id="boot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="200" height="200" aria-hidden="true">
+  <defs><linearGradient id="steel" x1="0" y1="232" x2="0" y2="400" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2C8FC6"/><stop offset="1" stop-color="#2A4F7E"/></linearGradient></defs><path d="M86.3 222 L86.3 354 L171.2 403" fill="none" stroke="url(#steel)" stroke-width="28" stroke-linejoin="miter"/>
+  <path d="M425.7 222 L425.7 354 L340.8 403" fill="none" stroke="url(#steel)" stroke-width="28" stroke-linejoin="miter"/>
+  <path d="M120.2 138.4 L256 60 L391.8 138.4" fill="none" stroke="#29D9FF" stroke-width="28" stroke-linejoin="miter" stroke-miterlimit="4"/>
+  <polygon points="62.0,158.0 218.0,404.0 206.0,420.0" fill="#29D9FF"/>
+  <polygon points="450.0,158.0 294.0,404.0 306.0,420.0" fill="#29D9FF"/>
+  <polygon points="178.0,149.0 254.0,105.2 254.0,332.0 236.0,314.0 236.0,143.5 178.0,177.0" fill="#29D9FF"/>
+  <polygon points="334.0,149.0 258.0,105.2 258.0,332.0 276.0,314.0 276.0,143.5 334.0,177.0" fill="#3A74A6"/>
+  <polygon points="156.0,290.0 206.0,261.1 253.0,400.0 253.0,446.0" fill="#FFFFFF"/>
+  <polygon points="356.0,290.0 306.0,261.1 259.0,400.0 259.0,446.0" fill="#FFFFFF"/>
+</svg></div>
     <div id="root"></div>
-  <script src="/taktika-web/_expo/static/js/web/index-9339025b34f1b634c3f1ea4f11d9b4b2.js" defer></script>
+  <script src="/taktika-web/_expo/static/js/web/index-d03e1e73717aefc32ad9e248bb5fa86f.js" defer></script>
 </body>
 </html>

@@ -76,6 +76,12 @@
   input:focus, textarea:focus { outline:none; border-color:var(--navy1); }
   textarea { min-height:96px; resize:vertical; }
   .msg { font-weight:700; margin-top:6px; }
+  .pay { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  .pay .btn, .pay .btn.ghost { margin:0; }
+  .pay .btn[hidden] { display:none; }
+  .kind { display:flex; gap:8px; flex-wrap:wrap; }
+  .kind button { height:44px; padding:0 16px; border-radius:999px; border:2px solid var(--navy); background:#fff; color:var(--navy); font:700 15px Inter; cursor:pointer; }
+  .kind button.on { background:var(--navy); color:#fff; }
   .msg.ok { color:var(--ok); } .msg.err { color:var(--danger); }
   footer { margin-top:80px; padding:32px 0 calc(env(safe-area-inset-bottom) + 32px); background:var(--navy0); color:#9FB3DA; font-size:14px; }
   footer a { color:#fff; }
@@ -161,6 +167,11 @@
       <p data-t="p1">Vsaka naslednja ekipa istega kluba: 350 €.</p>
       <p data-t="p_fed">Zveze in lige: en paket za vse klube ali reprezentance – po dogovoru.</p>
       <p data-t="p2">Plačilo po predračunu ali s kartico.</p>
+      <div class="pay">
+        <a class="btn acc" id="pay1" hidden target="_blank" rel="noopener" data-t="pay1">Plačaj s kartico</a>
+        <a class="btn ghost" id="pay2" hidden target="_blank" rel="noopener" data-t="pay2">Dodatna ekipa – 350 €</a>
+        <a class="btn ghost" href="#preizkus" id="inv" data-t="inv">Pošlji mi predračun</a>
+      </div>
     </div>
     <div class="card">
       <h3 class="d" data-t="p_try">Prvi mesec brezplačno</h3>
@@ -175,13 +186,14 @@
   <p class="sub" data-t="s5sub">Pustite podatke, oglasimo se v nekaj dneh.</p>
   <div class="card">
     <form id="f" novalidate>
+      <div class="full kind" role="group"><button type="button" data-k="trial" class="on" data-t="k_trial">Brezplačen mesec</button><button type="button" data-k="invoice" data-t="k_invoice">Predračun</button></div>
       <div><label for="club" data-t="i_club">Klub in ekipa</label><input id="club" name="club" required maxlength="120" autocomplete="organization"></div>
       <div><label for="name" data-t="i_name">Ime in priimek</label><input id="name" name="name" required maxlength="120" autocomplete="name"></div>
       <div><label for="email" data-t="i_email">E-pošta</label><input id="email" name="email" type="email" required maxlength="200" autocomplete="email"></div>
       <div><label for="phone" data-t="i_phone">Telefon (neobvezno)</label><input id="phone" name="phone" maxlength="40" autocomplete="tel"></div>
       <div><label for="teams" data-t="i_teams">Število ekip</label><input id="teams" name="teams" type="number" min="1" max="50" value="1"></div>
       <div class="full"><label for="note" data-t="i_note">Sporočilo (neobvezno)</label><textarea id="note" name="note" maxlength="1000"></textarea></div>
-      <div class="full"><button class="btn acc" type="submit" data-t="send">Pošlji</button><div id="msg" class="msg" role="status"></div></div>
+      <div class="full"><button class="btn acc" type="submit" id="send" data-t="send">Pošlji</button><div id="msg" class="msg" role="status"></div></div>
       <p class="full" style="color:var(--muted);font-size:13px" data-t="privacy">Podatke uporabimo samo za dogovor o preizkusu in jih izbrišemo najkasneje po 24 mesecih.</p>
     </form>
   </div>
@@ -191,8 +203,10 @@
   <div class="wrap"><span class="d" style="color:#fff;font-size:22px">Taktika</span> · <span data-t="foot">Aplikacija za trenerski štab.</span> <a href="../" data-t="open">Odpri aplikacijo</a></div>
 </footer>
 
+<script src="placila.js"></script>
 <script>
 const EN = {
+  pay1:'Pay by card', pay2:'Additional team – €350', inv:'Send me an invoice', k_trial:'Free month', k_invoice:'Invoice', send_inv:'Send me an invoice',
   tag:'For top-level handball teams', h1:'The whole team.<br><em>One app.</em>',
   lead:'Video, player status, plays and statistics in one place. The coach knows everything about the team; a player knows what to do in 10 seconds.',
   cta:'Free month', demo:'Open demo', m_date:'Thursday, 17 Dec', m_hi:'Hi, coach', m_miss:'Missing at training', m_inj:'Injured',
@@ -212,16 +226,30 @@ const EN = {
   p4:'Founding clubs: 20% off.', s5:'Try it for a month', s5sub:'Leave your details, we will get back to you within a few days.',
   i_club:'Club and team', i_name:'Full name', i_email:'Email', i_phone:'Phone (optional)', i_teams:'Number of teams', i_note:'Message (optional)', send:'Send',
   privacy:'We use your details only to arrange the trial and delete them after 24 months at the latest.', foot:'The app for the coaching staff.', open:'Open the app',
-  ok:'Thank you! We will get back to you soon.', err:'Sending failed. Please try again.', bad:'Please fill in club, name and a valid email.'
+  ok:'Thank you! We will get back to you soon.', ok_inv:'Thank you! We will send the invoice within a few days.', err:'Sending failed. Please try again.', bad:'Please fill in club, name and a valid email.'
 };
 const SL = {}; document.querySelectorAll('[data-t]').forEach(e => SL[e.dataset.t] = e.innerHTML);
-Object.assign(SL, { ok:'Hvala! Kmalu se oglasimo.', err:'Pošiljanje ni uspelo. Poskusite znova.', bad:'Izpolnite klub, ime in pravilen e-naslov.' });
+Object.assign(SL, { send_inv:'Pošlji mi predračun', ok_inv:'Hvala! Predračun pošljemo v nekaj dneh.', ok:'Hvala! Kmalu se oglasimo.', err:'Pošiljanje ni uspelo. Poskusite znova.', bad:'Izpolnite klub, ime in pravilen e-naslov.' });
 let lang = (navigator.language || 'sl').toLowerCase().startsWith('sl') ? 'sl' : 'en';
 function setLang(l) {
   lang = l; const d = l === 'en' ? EN : SL; document.documentElement.lang = l;
   document.querySelectorAll('[data-t]').forEach(e => { if (d[e.dataset.t]) e.innerHTML = d[e.dataset.t]; });
   document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  setKind(kind);
 }
+// what the form asks for: a free month or an invoice
+let kind = 'trial';
+function setKind(k) {
+  kind = k; const d = lang === 'en' ? EN : SL;
+  document.querySelectorAll('.kind button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  document.getElementById('send').innerHTML = k === 'invoice' ? d.send_inv : d.send;
+}
+document.querySelectorAll('.kind button').forEach(b => b.onclick = () => setKind(b.dataset.k));
+document.getElementById('inv').addEventListener('click', () => setKind('invoice'));
+// card payment: only when a payment link is set in placila.js
+const PAY = window.TAKTIKA_PAY || {};
+const okLink = (u) => typeof u === 'string' && /^https:\/\/\S+$/.test(u.trim());
+[['pay1', PAY.first], ['pay2', PAY.extra]].forEach(([id, u]) => { if (okLink(u)) { const a = document.getElementById(id); a.href = u.trim(); a.hidden = false; } });
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
 setLang(lang);
 
@@ -231,13 +259,13 @@ document.getElementById('f').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const f = ev.target, msg = document.getElementById('msg'), d = lang === 'en' ? EN : SL;
   const v = (n) => f[n].value.trim();
-  const body = { club: v('club'), name: v('name'), email: v('email'), phone: v('phone') || null, teams: parseInt(v('teams'), 10) || null, note: v('note') || null, lang };
+  const body = { club: v('club'), name: v('name'), email: v('email'), phone: v('phone') || null, teams: parseInt(v('teams'), 10) || null, note: v('note') || null, lang, kind };
   if (body.club.length < 2 || body.name.length < 2 || !/^\S+@\S+\.\S+$/.test(body.email)) { msg.className = 'msg err'; msg.textContent = d.bad; return; }
-  const btn = f.querySelector('button'); btn.disabled = true;
+  const btn = document.getElementById('send'); btn.disabled = true;
   try {
     const r = await fetch(URL_, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(body) });
     if (!r.ok) throw new Error(r.status);
-    f.reset(); msg.className = 'msg ok'; msg.textContent = d.ok;
+    f.reset(); msg.className = 'msg ok'; msg.textContent = kind === 'invoice' ? d.ok_inv : d.ok;
   } catch (e) { msg.className = 'msg err'; msg.textContent = d.err; }
   btn.disabled = false;
 });

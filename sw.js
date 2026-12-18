@@ -1,4 +1,4 @@
-// Taktika – service worker za spletno različico: aplikacija se odpre tudi brez signala.
+// TAQTYCS – service worker za spletno različico: aplikacija se odpre tudi brez signala.
 // Stran (index.html) najprej iz omrežja, ob napaki iz shrambe; datoteke aplikacije (_expo, assets) iz shrambe.
 // Podatki iz baze (Supabase) gredo mimo – te shrani aplikacija sama (src/offline.js).
 const CACHE = 'taktika-app-v1';

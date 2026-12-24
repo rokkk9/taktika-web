@@ -33,21 +33,15 @@
   .pill { display:inline-block; background:rgba(41,217,255,.16); color:var(--accent); border-radius:999px; padding:6px 14px; font:800 13px Inter; letter-spacing:.6px; text-transform:uppercase; }
   /* phone mockup */
   .phone { justify-self:center; width:300px; color:var(--ink); background:var(--bg); border-radius:40px; border:10px solid #050B1C; overflow:hidden; box-shadow:0 0 0 2px rgba(255,255,255,.06); }
-  .ph-head { background:linear-gradient(135deg,var(--navy0),var(--navy1)); color:#fff; padding:18px 16px 16px; border-radius:0 0 20px 20px; }
-  .ph-head small { color:#9FB3DA; font:800 10px Inter; letter-spacing:1px; text-transform:uppercase; }
-  .ph-head div { font-size:24px; }
-  .ph-body { padding:12px; display:grid; gap:10px; }
-  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; background:#FBE9E7; border:2px solid var(--danger); border-radius:16px; padding:8px; }
-  .tile { background:#fff; border-radius:12px; padding:10px; }
-  .tile.red { background:var(--danger); color:#fff; }
-  .tile b { font-family:'Barlow Condensed'; font-size:30px; display:block; line-height:1; }
-  .tile span { font:700 11px Inter; }
-  .mini { background:#fff; border-radius:14px; padding:12px; font:600 12px Inter; }
-  .dots { display:flex; gap:12px; }
-  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:4px; }
-  .hero-card { background:linear-gradient(135deg,var(--accent),#7BE9FF); color:#000; border-radius:16px; padding:12px; }
-  .hero-card b { font-family:'Barlow Condensed'; font-size:34px; line-height:1; display:block; }
-  section { padding:72px 0 0; }
+  .phone img, .wide img { display:block; width:100%; height:auto; }
+  .shots { display:grid; grid-template-columns:repeat(3,1fr); gap:28px 24px; }
+  .shots figure, .wide { margin:0; text-align:center; }
+  .shots .phone { width:100%; max-width:270px; margin:0 auto; border-width:8px; border-radius:34px; }
+  .wide { margin-top:36px; }
+  .wide div { border:10px solid #050B1C; border-radius:26px; overflow:hidden; }
+  figcaption { margin-top:14px; font-weight:700; }
+  .note { color:var(--muted); font-size:14px; margin-top:18px; text-align:center; }
+  section, section.wrap { padding-top:72px; }
   h2 { font-size:clamp(34px,4.4vw,52px); margin-bottom:12px; }
   .sub { color:var(--muted); font-size:18px; max-width:680px; margin-bottom:32px; }
   .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
@@ -89,6 +83,8 @@
   @media (max-width:860px) {
     .hero-grid, .price { grid-template-columns:1fr; }
     .grid3 { grid-template-columns:1fr; }
+    .shots { grid-template-columns:1fr; }
+    .wide div { border-width:5px; border-radius:14px; }
     .chain { grid-template-columns:1fr 1fr; }
     .list { grid-template-columns:1fr; }
     form { grid-template-columns:1fr; }
@@ -110,15 +106,7 @@
         <p class="lead" data-t="lead">Video, stanje igralcev, akcije in statistika na enem mestu. Trener ve vse o ekipi, igralec v 10 sekundah ve, kaj mora narediti.</p>
         <a class="btn acc" href="#preizkus" data-t="cta">Brezplačen mesec</a><a class="btn ghost" href="../" data-t="demo">Odpri demo</a>
       </div>
-      <div class="phone" aria-hidden="true">
-        <div class="ph-head"><small data-t="m_date">Četrtek, 17. 12.</small><div class="d" data-t="m_hi">Živjo, trener</div></div>
-        <div class="ph-body">
-          <div class="tiles"><div class="tile"><b>2</b><span data-t="m_miss">Manjkata na treningu</span></div><div class="tile red"><b>3</b><span data-t="m_inj">Poškodovani</span></div></div>
-          <div class="hero-card"><span style="font:800 11px Inter;text-transform:uppercase" data-t="m_next">Naslednja tekma</span><b>SOB 19:00</b><span style="font:700 12px Inter" data-t="m_opp">Doma proti RK Krško</span></div>
-          <div class="mini"><div style="margin-bottom:6px;font-weight:800" data-t="m_state">Stanje ekipe</div><div class="dots"><span><i class="dot" style="background:var(--ok)"></i>14</span><span><i class="dot" style="background:var(--warn)"></i>2</span><span><i class="dot" style="background:var(--danger)"></i>3</span></div></div>
-          <div class="mini" data-t="m_well">Počutje danes: 15/19 oddalo</div>
-        </div>
-      </div>
+      <div class="phone"><img src="slike/coach.webp" width="640" height="1385" data-alt="g0" alt="Domov trenerja: kdo manjka, poškodovani in stanje ekipe"></div>
     </div>
   </div>
 </header>
@@ -131,6 +119,18 @@
     <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.6-7 10-7 10z"/></svg></div><h3 class="d" data-t="f2">Stanje vseh igralcev</h3><p data-t="f2p">Počutje, obremenitev, bolečine in poškodbe. Fizioterapevt določi stopnjo vrnitve v igro, trener jo vidi pred treningom.</p></div>
     <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="17" r="2"/><path d="M8 8c4 1 6 4 8.5 7.5"/><path d="M15 17l1.6-1.6L18 17"/></svg></div><h3 class="d" data-t="f3">Akcije na igrišču</h3><p data-t="f3p">Risanje akcij po korakih z ukrivljenimi potmi, pravila rokometa v živo, predvajanje in izvoz v video.</p></div>
   </div>
+</section>
+
+<section class="wrap">
+  <h2 class="d" data-t="sg">Tako je videti v resnici</h2>
+  <p class="sub" data-t="sgsub">Posnetki iz delujoče aplikacije.</p>
+  <div class="shots">
+    <figure><div class="phone"><img loading="lazy" src="slike/player.webp" width="640" height="1385" data-alt="g1" alt="Igralec takoj vidi, kaj mora narediti danes."></div><figcaption data-t="g1">Igralec takoj vidi, kaj mora narediti danes.</figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" src="slike/body.webp" width="640" height="1385" data-alt="g2" alt="Fizioterapevt mesto poškodbe izbere na 3D telesu."></div><figcaption data-t="g2">Fizioterapevt mesto poškodbe izbere na 3D telesu.</figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" src="slike/plays.webp" width="640" height="1385" data-alt="g3" alt="Trener akcijo sestavi po korakih in jo predvaja."></div><figcaption data-t="g3">Trener akcijo sestavi po korakih in jo predvaja.</figcaption></figure>
+  </div>
+  <figure class="wide"><div><img loading="lazy" src="slike/stats.webp" width="1400" height="973" data-alt="g4" alt="Pomočnik med tekmo vnaša statistiko na tablici."></div><figcaption data-t="g4">Pomočnik med tekmo vnaša statistiko na tablici.</figcaption></figure>
+  <p class="note" data-t="gn">Imena in podatki na slikah so izmišljeni.</p>
 </section>
 
 <section class="wrap">
@@ -216,6 +216,7 @@ const EN = {
   f1:'Video and preparation', f1p:'Clips and match links in folders, for the whole team or selected players. An opponent pack: video, plays and instructions in one place.',
   f2:'Status of every player', f2p:'Wellness, load, pain and injuries. The physio sets the return-to-play stage; the coach sees it before training.',
   f3:'Plays on the court', f3p:'Draw plays step by step with curved paths, live handball rules, playback and video export.',
+  sg:'What it really looks like', sgsub:'Screens from the working app (shown in Slovenian; the app also speaks English, Croatian, Serbian and German).', g0:'Coach home: who is missing, injured players and team status', g1:'The player sees at once what to do today.', g2:'The physio picks the injured spot on a 3D body.', g3:'The coach builds a play step by step and plays it back.', g4:'The assistant enters match statistics on a tablet.', gn:'Names and data in the pictures are made up.',
   s2:'From player to lineup', s2sub:'A chain others do not have: everyone does their part, the coach sees it all.',
   c1:'Player', c1p:'Sends wellness or reports pain in 10 seconds.', c2:'Physio', c2p:'Reviews the report, sets the return stage and limits.',
   c3:'Coach', c3p:'Sees the team status before training on one screen.', c4:'Lineup', c4p:'Picks the match squad; players get notified.',
@@ -230,11 +231,13 @@ const EN = {
   ok:'Thank you! We will get back to you soon.', ok_inv:'Thank you! We will send the invoice within a few days.', err:'Sending failed. Please try again.', bad:'Please fill in club, name and a valid email.'
 };
 const SL = {}; document.querySelectorAll('[data-t]').forEach(e => SL[e.dataset.t] = e.innerHTML);
+document.querySelectorAll('[data-alt]').forEach(e => { SL[e.dataset.alt] = e.alt; });
 Object.assign(SL, { send_inv:'Pošlji mi predračun', ok_inv:'Hvala! Predračun pošljemo v nekaj dneh.', ok:'Hvala! Kmalu se oglasimo.', err:'Pošiljanje ni uspelo. Poskusite znova.', bad:'Izpolnite klub, ime in pravilen e-naslov.' });
 let lang = (navigator.language || 'sl').toLowerCase().startsWith('sl') ? 'sl' : 'en';
 function setLang(l) {
   lang = l; const d = l === 'en' ? EN : SL; document.documentElement.lang = l;
   document.querySelectorAll('[data-t]').forEach(e => { if (d[e.dataset.t]) e.innerHTML = d[e.dataset.t]; });
+  document.querySelectorAll('[data-alt]').forEach(e => { e.alt = d[e.dataset.alt]; });
   document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
   setKind(kind);
 }
